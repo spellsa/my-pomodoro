@@ -10,12 +10,22 @@
       rel="stylesheet"
     />
     <link rel="stylesheet" href="src/index.css" />
+    <script src="src/index.js" defer></script>
   </head>
   <body>
-    aaaa
-    <br />
-    ほげ
-    <br />
-    左sfだfsだfdっs
+    <button id="menu-toggle-button" class="hamburger-menu-button" type="button">
+      <span></span>
+      <span></span>
+      <span></span>
+    </button>
+
+    <p id="pomodoro-phase-display"></p>
+    <p id="pomodoro-session-count-display">1</p>
+    <p id="pomodoro-time-display">25:00</p>
+
+    <div id="pomodoro-controls">
+      <button id="primary-timer-action-button">スタート</button>
+      <button id="extend-work-session-button">+5分</button>
+    </div>
   </body>
 </html>

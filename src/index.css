@@ -4,3 +4,49 @@ body {
   font-style: normal;
   background-color: #9bd2dc;
 }
+
+.hamburger-menu-button {
+  position: fixed;
+  top: 16px;
+  right: 16px;
+  width: 45px;
+  height: 40px;
+  background-color: transparent;
+  border: none;
+}
+
+.hamburger-menu-button span {
+  position: absolute;
+  left: 0;
+  width: 100%;
+  height: 4px;
+  background-color: #fff;
+  border-radius: 4px;
+}
+
+.hamburger-menu-button span {
+  display: inline-block;
+  transition: all 0.5s;
+  box-sizing: border-box;
+}
+.hamburger-menu-button span:nth-of-type(1) {
+  top: 0;
+}
+.hamburger-menu-button span:nth-of-type(2) {
+  top: 18px;
+}
+.hamburger-menu-button span:nth-of-type(3) {
+  bottom: 0;
+}
+
+.hamburger-menu-button.active span:nth-of-type(1) {
+  -webkit-transform: translateY(20px) rotate(-45deg);
+  transform: translateY(20px) rotate(-45deg);
+}
+.hamburger-menu-button.active span:nth-of-type(2) {
+  opacity: 0;
+}
+.hamburger-menu-button.active span:nth-of-type(3) {
+  -webkit-transform: translateY(-20px) rotate(45deg);
+  transform: translateY(-20px) rotate(45deg);
+}
