@@ -1,4 +1,4 @@
-const transitionSound = new Audio("./assets/transition-sound.mp3");
+const timerInteractionSound = new Audio("../assets/timer-interaction-sound.wav");
 
 const primaryTimerActionButton = document.getElementById("primary-timer-action-button");
 const extendWorkSessionButton = document.getElementById("extend-work-session-button");
@@ -13,6 +13,10 @@ const DEBUG_TIME_STEP_SECONDS_SHORT = 10;
 const DEBUG_TIME_STEP_SECONDS_LONG = 60;
 const searchParams = new URLSearchParams(window.location.search);
 const isDebugMode = searchParams.get("debug") === "true";
+
+const COUNTDOWN_WARNING_SECONDS = 3;
+const TRANSITION_SOUND_REPEAT_COUNT = 3;
+const TRANSITION_SOUND_DELAY_MS = 1000;
 
 const timerState = {
   phase: "idle",
@@ -146,6 +150,10 @@ function startCountdown() {
   countdownIntervalId = setInterval(() => {
     timerState.remainingSeconds -= 1;
 
+    if (timerState.remainingSeconds === COUNTDOWN_WARNING_SECONDS) {
+      playTransitionSound();
+    }
+
     if (timerState.remainingSeconds <= 0) {
       handleTimerCompletion();
       return;
@@ -198,6 +206,21 @@ function handleTimerCompletion() {
   }
 
   updateTimerView();
+}
+
+function playAudio(audio) {
+  const sound = audio.cloneNode();
+  sound.play().catch((error) => {
+    console.error("音声の再生に失敗しました:", error);
+  });
+}
+
+function playTransitionSound() {
+  for (let i = 0; i < TRANSITION_SOUND_REPEAT_COUNT; i++) {
+    setTimeout(() => {
+      playAudio(timerInteractionSound);
+    }, i * TRANSITION_SOUND_DELAY_MS);
+  }
 }
 
 /**
