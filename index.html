@@ -10,6 +10,7 @@
       rel="stylesheet"
     />
     <link rel="stylesheet" href="src/index.css" />
+    <script src="src/playYoutube.js" defer></script>
     <script src="src/index.js" defer></script>
   </head>
   <body>
@@ -31,6 +32,11 @@
     <div id="side-menu-panel" class="side-menu-panel">
       <h4>サイドメニュー</h4>
       <p>ほげ</p>
+      <div id="youtubePlayer"></div>
+      <div id="youtube-url-input-container">
+        <input type="text" id="youtube-url-input" placeholder="YouTubeのURLを入力" />
+        <button id="youtube-url-submit-button">動画を読み込む</button>
+      </div>
     </div>
   </body>
 </html>

@@ -9,6 +9,8 @@ const pomodoroSessionCountDisplay = document.getElementById("pomodoro-session-co
 
 // サイドパネル系
 const sideMenuPanel = document.getElementById("side-menu-panel");
+const youtubeUrlInput = document.getElementById("youtube-url-input");
+const youtubeUrlSubmitButton = document.getElementById("youtube-url-submit-button");
 
 let countdownIntervalId = null;
 
@@ -327,9 +329,24 @@ function handleExtendWorkSessionButtonClick() {
   playAudio(timerInteractionSound);
 }
 
+/**
+ * YouTube動画のURL送信ボタンがクリックされたときの処理
+ */
+function handleLoadYoutubeVideoButtonClick() {
+  const url = youtubeUrlInput.value;
+  const trimmedUrl = url.trim();
+
+  if (!trimmedUrl) {
+    return;
+  }
+
+  loadYoutubeFromUrl(trimmedUrl);
+}
+
 document.addEventListener("keydown", handleDebugKeydown);
 menuToggleButton.addEventListener("click", handleMenuToggleButtonClick);
 primaryTimerActionButton.addEventListener("click", handlePrimaryActionButtonClick);
 extendWorkSessionButton.addEventListener("click", handleExtendWorkSessionButtonClick);
+youtubeUrlSubmitButton.addEventListener("click", handleLoadYoutubeVideoButtonClick);
 
 updateTimerView();
