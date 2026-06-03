@@ -7,6 +7,9 @@ const menuToggleButton = document.getElementById("menu-toggle-button");
 const pomodoroPhaseDisplay = document.getElementById("pomodoro-phase-display");
 const pomodoroSessionCountDisplay = document.getElementById("pomodoro-session-count-display");
 
+// サイドパネル系
+const sideMenuPanel = document.getElementById("side-menu-panel");
+
 let countdownIntervalId = null;
 
 const DEBUG_TIME_STEP_SECONDS_SHORT = 10;
@@ -215,6 +218,9 @@ function playAudio(audio) {
   });
 }
 
+/**
+ * トランジション音を繰り返し再生する関数
+ */
 function playTransitionSound() {
   for (let i = 0; i < TRANSITION_SOUND_REPEAT_COUNT; i++) {
     setTimeout(() => {
@@ -269,6 +275,7 @@ function handleDebugKeydown(event) {
  */
 function handleMenuToggleButtonClick() {
   menuToggleButton.classList.toggle("active");
+  sideMenuPanel.classList.toggle("is-open");
 }
 
 /**
@@ -302,6 +309,7 @@ function handlePrimaryActionButtonClick() {
   }
 
   updateTimerView();
+  playAudio(timerInteractionSound);
 }
 
 /**
@@ -316,6 +324,7 @@ function handleExtendWorkSessionButtonClick() {
   timerState.hasUsedWorkSessionExtension = true;
 
   updateTimerView();
+  playAudio(timerInteractionSound);
 }
 
 document.addEventListener("keydown", handleDebugKeydown);
