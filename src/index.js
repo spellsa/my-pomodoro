@@ -3,6 +3,8 @@ import { playTimerInteractionSound } from "./sound.js";
 import { updateTimerDisplay, updateTimerViewAll } from "./timerView.js";
 import { timerState, runExtendWorkSession, runPrimaryTimerAction } from "./timer.js";
 
+const notToOpenDirectlySuggestion = document.getElementById("not-to-open-directly-suggestion");
+
 const primaryTimerActionButton = document.getElementById("primary-timer-action-button");
 const extendWorkSessionButton = document.getElementById("extend-work-session-button");
 const pomodoroTimeDisplay = document.getElementById("pomodoro-time-display");
@@ -141,6 +143,9 @@ function handleYoutubeVolumeInputChange(event) {
   setYoutubeVolume(volume);
 }
 
+document.addEventListener("DOMContentLoaded", () => {
+  notToOpenDirectlySuggestion.style.display = "none";
+});
 document.addEventListener("keydown", handleDebugKeydown);
 menuToggleButton.addEventListener("click", handleMenuToggleButtonClick);
 primaryTimerActionButton.addEventListener("click", handlePrimaryActionButtonClick);
