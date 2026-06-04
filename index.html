@@ -2,6 +2,7 @@
 <html lang="ja">
   <head>
     <meta charset="utf-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1.0" />
     <title>My Pomodoro Timer</title>
     <link rel="preconnect" href="https://fonts.googleapis.com" />
     <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
@@ -19,23 +20,29 @@
       <span></span>
     </button>
 
-    <p id="pomodoro-phase-display"></p>
-    <p id="pomodoro-session-count-display">1</p>
-    <p id="pomodoro-time-display">25:00</p>
+    <div id="pomodoro-container">
+      <p id="pomodoro-phase-display"></p>
+      <p id="pomodoro-session-count-display">1</p>
+      <p id="pomodoro-time-display">25:00</p>
 
-    <div id="pomodoro-controls">
-      <button id="primary-timer-action-button">スタート</button>
-      <button id="extend-work-session-button">+5分</button>
+      <div id="pomodoro-controls">
+        <button id="primary-timer-action-button">スタート</button>
+        <button id="extend-work-session-button">+5分</button>
+      </div>
     </div>
 
     <div id="side-menu-panel" class="side-menu-panel">
       <div id="youtube-player-wrapper" class="youtube-player-wrapper is-hidden">
         <div id="youtubePlayer"></div>
-        <div class="youtube-player-cover"></div>
+        <div class="youtube-player-cover">
+          <p>作業中は操作できません</p>
+        </div>
       </div>
 
-      <label for="youtube-volume-input">音量</label>
-      <input id="youtube-volume-input" type="range" min="0" max="100" step="1" value="50" />
+      <div id="youtube-controls-wrapper" class="youtube-controls-wrapper is-hidden">
+        <label for="youtube-volume-input">音量♪</label>
+        <input id="youtube-volume-input" type="range" min="0" max="100" step="1" value="50" />
+      </div>
 
       <div id="youtube-url-input-container">
         <input type="text" id="youtube-url-input" placeholder="YouTubeのURLを入力" />

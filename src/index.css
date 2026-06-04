@@ -1,10 +1,86 @@
 body {
   font-family: "Kaisei Opti", serif;
-  font-size: 60px;
   font-style: normal;
   background-color: #9bd2dc;
+  margin: 0;
 }
 
+#pomodoro-container {
+  min-height: 100vh;
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  justify-content: center;
+}
+
+#pomodoro-phase-display {
+  font-size: min(48px, 4vw);
+  color: #333;
+  font-weight: 500;
+  margin: 0 0 8px;
+}
+
+#pomodoro-session-count-display {
+  font-size: min(24px, 4vw);
+  color: #555;
+  font-weight: 400;
+  margin: 0 0 16px;
+}
+
+#pomodoro-time-display {
+  margin: 16px 0 32px;
+  width: min(395px, 80vw);
+  aspect-ratio: 1 / 1;
+  border-radius: 50%;
+  background-color: #e7e7e7;
+
+  display: flex;
+  align-items: center;
+  justify-content: center;
+
+  font-size: clamp(56px, 18vw, 96px);
+  color: #333;
+  font-weight: 700;
+}
+
+#pomodoro-controls {
+  display: flex;
+  flex-direction: column;
+  gap: 28px;
+}
+
+#pomodoro-controls button {
+  width: min(430px, 80vw);
+  height: 72px;
+  border: none;
+  border-radius: 36px;
+  background-color: #e2f9ff;
+
+  color: #303030;
+  font-family: inherit;
+  font-size: clamp(24px, 8vw, 36px);
+  font-weight: 500;
+  cursor: pointer;
+
+  transition: background-color 0.3s ease;
+}
+
+#pomodoro-controls button:not(:disabled):hover {
+  background-color: #c0f0f6;
+}
+
+#pomodoro-controls button:focus-visible {
+  outline: 3px solid #4f8793;
+  outline-offset: 4px;
+}
+
+#pomodoro-controls button:disabled {
+  opacity: 0.45;
+  color: #a0a0a0;
+  cursor: not-allowed;
+}
+
+/* ハンバーガーメニューボタンのスタイル */
 .hamburger-menu-button {
   position: fixed;
   top: 16px;
@@ -54,31 +130,59 @@ body {
   background-color: #252525;
 }
 
+/* サイドメニューパネルのスタイル */
 .side-menu-panel {
   position: fixed;
   top: 0;
   right: 0;
-  width: 300px;
+  width: min(300px, 82vw);
   height: 100vh;
+  padding: 88px 20px 24px;
+  box-sizing: border-box;
   background-color: rgba(255, 255, 255, 0.8);
-  opacity: 0;
   pointer-events: none;
-  transition: opacity 0.5s ease-out;
+
+  display: flex;
+  flex-direction: column;
+  gap: 20px;
+
+  transform: translateX(100%);
+  opacity: 0;
+  transition:
+    transform 0.4s ease,
+    opacity 0.4s ease;
+
   z-index: 1;
 }
 
 .side-menu-panel.is-open {
+  transform: translateX(0);
   opacity: 1;
   pointer-events: auto;
 }
 
+/* YouTubeプレイヤーのスタイル */
+#youtubePlayer,
+#youtubePlayer iframe {
+  width: 100%;
+  height: 100%;
+  border: 0;
+}
+
 .youtube-player-wrapper {
   position: relative;
-  width: 260px;
-  height: 260px;
+  width: 100%;
+  aspect-ratio: 1/ 1;
+  border-radius: 30px;
+  overflow: hidden;
+  background-color: #e7e7e7;
 }
 
 .youtube-player-wrapper.is-hidden {
+  display: none;
+}
+
+.youtube-controls-wrapper.is-hidden {
   display: none;
 }
 
@@ -90,10 +194,55 @@ body {
   height: 100%;
   background-color: rgba(255, 255, 255, 0.95);
   display: none;
-  pointer-events: none;
+  align-items: center;
+  justify-content: center;
+
   z-index: 1;
 }
 
 .youtube-player-wrapper.is-covered .youtube-player-cover {
-  display: block;
+  display: flex;
+}
+
+#youtube-url-input-container {
+  display: flex;
+  flex-direction: column;
+  gap: 10px;
+}
+
+#youtube-url-input {
+  width: 100%;
+  height: 40px;
+  padding: 0px 12px;
+  box-sizing: border-box;
+  border: 2px solid #ccc;
+  border-radius: 8px;
+  font-family: inherit;
+  font-size: 12px;
+}
+
+#youtube-url-submit-button {
+  width: 100%;
+  height: 40px;
+  border: none;
+  border-radius: 8px;
+  background-color: #b6e0eb;
+
+  color: #303030;
+  font-family: inherit;
+  font-size: 14px;
+  font-weight: 500;
+  cursor: pointer;
+
+  transition: background-color 0.3s ease;
+}
+
+#youtube-url-submit-button:hover {
+  background-color: #9bd2dc;
+}
+
+#youtube-url-input:focus-visible,
+#youtube-url-submit-button:focus-visible {
+  outline: 1px solid #4f8793;
+  outline-offset: 3px;
 }

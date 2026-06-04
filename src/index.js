@@ -13,9 +13,10 @@ const pomodoroSessionCountDisplay = document.getElementById("pomodoro-session-co
 // サイドパネル系
 const sideMenuPanel = document.getElementById("side-menu-panel");
 const youtubePlayerWrapper = document.getElementById("youtube-player-wrapper");
+const youtubeControlsWrapper = document.getElementById("youtube-controls-wrapper");
+const youtubeVolumeInput = document.getElementById("youtube-volume-input");
 const youtubeUrlInput = document.getElementById("youtube-url-input");
 const youtubeUrlSubmitButton = document.getElementById("youtube-url-submit-button");
-const youtubeVolumeInput = document.getElementById("youtube-volume-input");
 
 const DEBUG_TIME_STEP_SECONDS_SHORT = 10;
 const DEBUG_TIME_STEP_SECONDS_LONG = 60;
@@ -128,6 +129,7 @@ function handleLoadYoutubeVideoButtonClick() {
   const didLoadYoutube = loadYoutubeFromUrl(trimmedUrl);
   if (didLoadYoutube) {
     youtubePlayerWrapper.classList.remove("is-hidden");
+    youtubeControlsWrapper.classList.remove("is-hidden");
   }
 }
 
