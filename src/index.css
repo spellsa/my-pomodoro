@@ -69,3 +69,28 @@ body {
   opacity: 1;
   pointer-events: auto;
 }
+
+.youtube-player-wrapper {
+  position: relative;
+  width: 260px;
+  height: 260px;
+}
+
+.youtube-player-wrapper.is-hidden {
+  display: none;
+}
+
+.youtube-player-cover {
+  position: absolute;
+  top: 0;
+  left: 0;
+  width: 100%;
+  height: 100%;
+  background-color: rgba(255, 255, 255, 0.95);
+  display: none;
+  z-index: 1;
+}
+
+.youtube-player-wrapper.is-covered .youtube-player-cover {
+  display: block;
+}
