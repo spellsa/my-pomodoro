@@ -42,14 +42,16 @@ body {
 
 .hamburger-menu-button.active span:nth-of-type(1) {
   -webkit-transform: translateY(20px) rotate(-45deg);
-  transform: translateY(20px) rotate(-45deg);
+  transform: translateY(18px) rotate(-45deg);
+  background-color: #252525;
 }
 .hamburger-menu-button.active span:nth-of-type(2) {
   opacity: 0;
 }
 .hamburger-menu-button.active span:nth-of-type(3) {
   -webkit-transform: translateY(-20px) rotate(45deg);
-  transform: translateY(-20px) rotate(45deg);
+  transform: translateY(-18px) rotate(45deg);
+  background-color: #252525;
 }
 
 .side-menu-panel {
